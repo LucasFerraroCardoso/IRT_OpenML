@@ -54,14 +54,14 @@ def encodeData(arg_dataset):
     key = 0
     for f in range(len(features)-1):
         
-        if data[features[f]].dtypes == object:
+        if pd.api.types.is_string_dtype(data[features[f]].dtype):
             key = 1
             if len(dataset) == 0:
-                num_data, meta_data = pd.factorize(list(data[features[f]]))
+                num_data, meta_data = pd.factorize(data[features[f]].to_numpy())
                 dataset = np.array(num_data)
                 #meta_d = meta_data
             else:
-                num_data, meta_data = pd.factorize(list(data[features[f]]))
+                num_data, meta_data = pd.factorize(data[features[f]].to_numpy())
                 dataset = np.vstack((dataset,num_data))
                 #meta_d = np.append(meta_d,[meta_data],axis=0)
         else:
@@ -72,7 +72,7 @@ def encodeData(arg_dataset):
     
     dataset = dataset.transpose()
     #meta_d = meta_d.transpose()
-    y, attribute_names = pd.factorize(list(data[features[-1]]))
+    y, attribute_names = pd.factorize(data[features[-1]].to_numpy())
     
     return dataset, y, attribute_names, features, key
 
